@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doc 4 · 午休无汗健身房 + 晚间瑜伽垫周课表图谱</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+    color: var(--foreground, #171614); font-size: 13px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc {
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
+    border-radius: var(--radius, 12px); padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 11px; width: 100%;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--warning-surface, rgba(217,119,6,0.13)); color: var(--warning, #d97706);
+  }
+  .muted { font-size: 11.5px; color: var(--muted-foreground, #6b6862); }
+  .lunch-box {
+    background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .lunch-svg { width: 100%; height: 68px; display: block; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day {
+    background: var(--secondary, rgba(24,23,21,0.04)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 9px; padding: 7px 6px; text-align: center; display: flex; flex-direction: column; gap: 3px;
+  }
+  .day.gym { border-top: 3px solid var(--accent, #2563eb); }
+  .day.mat { border-top: 3px solid var(--success, #16a34a); }
+  .day.rest { border-top: 3px solid var(--border, rgba(24,23,21,0.2)); }
+  .dn { font-size: 11px; font-weight: 700; color: var(--muted-foreground, #6b6862); }
+  .dt { font-size: 11.5px; font-weight: 700; }
+  .ds { font-size: 10px; color: var(--muted-foreground, #6b6862); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 9px; }
+  .card {
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.11));
+    border-radius: 10px; padding: 10px 12px; font-size: 12px;
+  }
+  .card.blue { border-left: 3px solid var(--accent, #2563eb); }
+  .card.green { border-left: 3px solid var(--success, #16a34a); }
+  .card h4 { margin: 0 0 6px 0; font-size: 12.5px; }
+  .ex-row {
+    display: flex; justify-content: space-between; gap: 8px; padding: 4px 0;
+    border-top: 1px dashed var(--border, rgba(24,23,21,0.10));
+  }
+  .ex-row:first-of-type { border-top: none; }
+  .ex-n { font-weight: 600; }
+  .ex-v { color: var(--muted-foreground, #6b6862); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .guard {
+    font-size: 11.5px; padding: 8px 11px; border-radius: 9px;
+    background: var(--destructive-surface, rgba(220,38,38,0.08));
+    border: 1px solid var(--border, rgba(220,38,38,0.22));
+  }
+  .c-red { color: var(--destructive, #dc2626); font-weight: 700; }
+  .c-blue { color: var(--accent, #2563eb); }
+  .c-green { color: var(--success, #16a34a); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="head">
+    <div class="title"><span class="badge">DOC 4 / 5</span><span>午休无汗健身房 + 晚间瑜伽垫周课表图谱</span></div>
+    <span class="muted">短时高频 · 零酸痛起步 · 无淋浴友好 · 日均保持 &gt;9000 步</span>
+  </div>
+
+  <!-- 90-min Lunch Timeline SVG -->
+  <div class="lunch-box">
+    <svg class="lunch-svg" viewBox="0 0 680 68" fill="none" role="img" aria-label="90 分钟午休无汗训练时间轴">
+      <rect x="12" y="24" width="76" height="22" rx="7" fill="var(--secondary, rgba(24,23,21,0.10))" stroke="var(--border, rgba(24,23,21,0.18))"/>
+      <rect x="96" y="24" width="236" height="22" rx="7" fill="var(--accent, #2563eb)"/>
+      <rect x="340" y="24" width="84" height="22" rx="7" fill="var(--secondary, rgba(24,23,21,0.10))" stroke="var(--border, rgba(24,23,21,0.18))"/>
+      <rect x="432" y="24" width="236" height="22" rx="7" fill="var(--success, #16a34a)"/>
+      <text x="50" y="39" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground, #171614)">10m 步行</text>
+      <text x="214" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">30m 无汗保肌 4 器械（休 90 秒）</text>
+      <text x="382" y="39" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground, #171614)">10m 擦脸回</text>
+      <text x="550" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">30–40m 白名单午餐（防午后犯困）</text>
+      <text x="12" y="16" font-size="10.5" fill="var(--muted-foreground, #6b6862)">12:00</text>
+      <text x="96" y="16" font-size="10.5" fill="var(--accent, #2563eb)" font-weight="700">12:10</text>
+      <text x="340" y="16" font-size="10.5" fill="var(--muted-foreground, #6b6862)">12:40</text>
+      <text x="432" y="16" font-size="10.5" fill="var(--success, #16a34a)" font-weight="700">12:50</text>
+      <text x="668" y="16" text-anchor="end" font-size="10.5" fill="var(--muted-foreground, #6b6862)">13:30 回工位</text>
+      <text x="340" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground, #6b6862)">空调房慢速可控动作 + 吸汗纸巾/速干衣，完全无需淋浴</text>
+    </svg>
+  </div>
+
+  <!-- 7-Day Schedule Grid -->
+  <div class="week">
+    <div class="day gym"><span class="dn">周一</span><span class="dt c-blue">午休器械</span><span class="ds">30m 无汗</span></div>
+    <div class="day mat"><span class="dn">周二</span><span class="dt c-green">晚瑜伽垫</span><span class="ds">15–20m</span></div>
+    <div class="day rest"><span class="dn">周三</span><span class="dt">轻松恢复</span><span class="ds">饭后散步</span></div>
+    <div class="day gym"><span class="dn">周四</span><span class="dt c-blue">午休器械</span><span class="ds">30m 无汗</span></div>
+    <div class="day mat"><span class="dn">周五</span><span class="dt c-green">晚瑜伽垫</span><span class="ds">15–20m</span></div>
+    <div class="day rest"><span class="dn">周六</span><span class="dt">自由活动</span><span class="ds">&gt;9000 步</span></div>
+    <div class="day mat"><span class="dn">周日</span><span class="dt c-green">垫+深复盘</span><span class="ds">15m+5m</span></div>
+  </div>
+
+  <!-- Two Routine Cards -->
+  <div class="cols">
+    <div class="card blue">
+      <h4 class="c-blue">午休无汗 4 器械（周一 / 周四 · 30 min）</h4>
+      <div class="ex-row"><span class="ex-n">1. 坐姿腿举（大肌群保代谢）</span><span class="ex-v">3×12 · 休90s</span></div>
+      <div class="ex-row"><span class="ex-n">2. 高位下拉（护久坐肩背）</span><span class="ex-v">3×12 · 休90s</span></div>
+      <div class="ex-row"><span class="ex-n">3. 坐姿推胸（上肢保肌）</span><span class="ex-v">3×10–12 · 休90s</span></div>
+      <div class="ex-row"><span class="ex-n">4. 坐姿划船（对抗圆肩低头）</span><span class="ex-v">3×12 · 休90s</span></div>
+    </div>
+    <div class="card green">
+      <h4 class="c-green">晚间居家瑜伽垫（周二 / 五 / 日 · 练完即洗）</h4>
+      <div class="ex-row"><span class="ex-n">1. 猫牛式 + 胸椎翻书开肩</span><span class="ex-v">2 分钟</span></div>
+      <div class="ex-row"><span class="ex-n">2. 臀桥 + 靠墙静蹲（临床降压神技）</span><span class="ex-v">3×15 · 3×35s</span></div>
+      <div class="ex-row"><span class="ex-n">3. 俯卧撑（可跪姿）+ 死虫核心</span><span class="ex-v">3×10 · 3×16</span></div>
+      <div class="ex-row"><span class="ex-n">4. 胸肩颈拉伸 + 晚饭后散步</span><span class="ex-v">3m + 15m 走</span></div>
+    </div>
+  </div>
+
+  <div class="guard">
+    <span class="c-red">血压与心率安全铁律</span>：用力推/拉或靠墙静蹲时<b>绝对不能憋气</b>（嘴呼气、鼻吸气）；每组留 3–4 次余力（RPE 6–7/10）；心率控在 105–130 bpm；久坐每 60–90 分钟起身接水走 2 分钟。
+  </div>
+</div>
+</body>
+</html>

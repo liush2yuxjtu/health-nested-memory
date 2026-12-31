@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doc 5 · 嵌套记忆架构 · Phase 1 · 每日打卡总览</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+    color: var(--foreground, #171614); font-size: 13px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc {
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
+    border-radius: var(--radius, 12px); padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 11px; width: 100%;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--accent-surface, rgba(37,99,235,0.12)); color: var(--accent, #2563eb);
+  }
+  .muted { font-size: 11.5px; color: var(--muted-foreground, #6b6862); }
+  .arch-box {
+    background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .arch-svg { width: 100%; height: 156px; display: block; }
+  .checkin {
+    background: var(--accent-surface, rgba(37,99,235,0.07)); border: 1px solid var(--border, rgba(37,99,235,0.18));
+    border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .ck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px; }
+  .ck-f { display: flex; flex-direction: column; gap: 2px; }
+  .ck-f label { font-size: 10.5px; font-weight: 600; color: var(--muted-foreground, #6b6862); }
+  .ck-f input {
+    font-size: 12px; padding: 4px 7px; border-radius: 7px;
+    border: 1px solid var(--border, rgba(24,23,21,0.16));
+    background: var(--card, #ffffff); color: var(--foreground, #171614); font-family: inherit;
+  }
+  .ck-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ck-preview { font-size: 11.5px; font-weight: 600; word-break: break-all; }
+  .btn-p {
+    appearance: none; border: none; background: var(--primary, #171614); color: var(--primary-foreground, #ffffff);
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer; font-family: inherit;
+  }
+  .toast { font-size: 11.5px; font-weight: 600; color: var(--success, #16a34a); }
+  .copy-fallback { display: none; align-items: center; gap: 6px; }
+  .copy-fallback.show { display: flex; }
+  .copy-fallback input {
+    flex: 1; font-size: 11.5px; padding: 4px 7px; border-radius: 7px;
+    border: 1px solid var(--border, rgba(24,23,21,0.18)); background: var(--card, #ffffff); color: var(--foreground, #171614);
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="head">
+    <div class="title"><span class="badge">DOC 5 / 5</span><span>嵌套记忆架构 · 隐私隔离 · 1 分钟每日打卡器</span></div>
+    <span class="muted">L0–L4 层级索引 + Slow/Medium/Fast 三层时间尺度</span>
+  </div>
+
+  <!-- Nested Memory + Privacy Boundary SVG -->
+  <div class="arch-box">
+    <svg class="arch-svg" viewBox="0 0 680 156" fill="none" role="img" aria-label="嵌套记忆与隐私边界架构图">
+      <!-- Left: Nested Timescales -->
+      <rect x="8" y="8" width="432" height="140" rx="11" fill="var(--card, #fff)" stroke="var(--border, rgba(24,23,21,0.15))"/>
+      <text x="20" y="26" font-size="11.5" font-weight="700" fill="var(--foreground, #171614)">L0–L4 嵌套记忆（慢 / 中 / 快三层时间尺度）</text>
+
+      <!-- Slow Layer -->
+      <rect x="20" y="36" width="408" height="30" rx="7" fill="var(--destructive-surface, rgba(220,38,38,0.10))" stroke="var(--destructive, #dc2626)" stroke-width="1"/>
+      <text x="30" y="55" font-size="11" font-weight="700" fill="var(--destructive, #dc2626)">Slow 慢层（季/年）</text>
+      <text x="148" y="55" font-size="10.5" fill="var(--foreground, #171614)">控速 0.4–0.6kg/周 · 0果糖 · 12点断咖 · 侧卧</text>
+
+      <!-- Medium Layer -->
+      <rect x="20" y="72" width="408" height="30" rx="7" fill="var(--accent-surface, rgba(37,99,235,0.10))" stroke="var(--accent, #2563eb)" stroke-width="1"/>
+      <text x="30" y="91" font-size="11" font-weight="700" fill="var(--accent, #2563eb)">Medium 中层（4周）</text>
+      <text x="148" y="91" font-size="10.5" fill="var(--foreground, #171614)">1850–2000 kcal · 蛋白120g · 外卖/午休课表</text>
+
+      <!-- Fast Layer -->
+      <rect x="20" y="108" width="408" height="30" rx="7" fill="rgba(22,163,74,0.11)" stroke="var(--success, #16a34a)" stroke-width="1"/>
+      <text x="30" y="127" font-size="11" font-weight="700" fill="var(--success, #16a34a)">Fast 快层（每日）</text>
+      <text x="148" y="127" font-size="10.5" fill="var(--foreground, #171614)">体重 · 血压/心率 · 饮水 · 步数 → 周日深复盘</text>
+
+      <!-- Arrow to Dual Storage -->
+      <path d="M445 78 H469 M463 72 L469 78 L463 84" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Right Top: Private Vault -->
+      <rect x="474" y="8" width="198" height="64" rx="10" fill="var(--card, #fff)" stroke="var(--warning, #d97706)" stroke-width="1.3"/>
+      <text x="486" y="27" font-size="11.5" font-weight="700" fill="var(--warning, #d97706)">🔒 本机私密库（chmod 700）</text>
+      <text x="486" y="45" font-size="10.5" fill="var(--foreground, #171614)">~/health-memory/</text>
+      <text x="486" y="61" font-size="10" fill="var(--muted-foreground, #6b6862)">含实名/体检原件PDF/医保/台账</text>
+
+      <!-- Right Bottom: Public GitHub -->
+      <rect x="474" y="84" width="198" height="64" rx="10" fill="var(--card, #fff)" stroke="var(--success, #16a34a)" stroke-width="1.3"/>
+      <text x="486" y="103" font-size="11.5" font-weight="700" fill="var(--success, #16a34a)">🌐 公开 GitHub（0 PII）</text>
+      <text x="486" y="121" font-size="10.5" fill="var(--foreground, #171614)">liush2yuxjtu/health-nested-memory</text>
+      <text x="486" y="137" font-size="10" fill="var(--muted-foreground, #6b6862)">脱敏结构+手册+图解 · 严守 Q20:E</text>
+    </svg>
+  </div>
+
+  <!-- 1-Min Daily Check-In Generator -->
+  <div class="checkin">
+    <div style="font-size:12px;font-weight:700;">每日 1 分钟打卡速填（填完复制发我，我自动写进 Fast Layer + 周日出曲线）</div>
+    <div class="ck-grid">
+      <div class="ck-f"><label>晨起体重 (kg)</label><input id="fW" value="79.0" /></div>
+      <div class="ck-f"><label>社康血压 / 心率</label><input id="fBP" placeholder="如 128/82 心率78" /></div>
+      <div class="ck-f"><label>饮水 + 含糖饮</label><input id="fDrink" value="2.5L / 0奶茶" /></div>
+      <div class="ck-f"><label>步数 / 训练</label><input id="fMove" value="9500步 / 瑜伽垫15m" /></div>
+      <div class="ck-f"><label>一句话饮食</label><input id="fFood" placeholder="如 午白切鸡+晚便利店" /></div>
+    </div>
+    <div class="ck-foot">
+      <span class="ck-preview" id="ckPrev"></span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="toast" id="ckToast"></span>
+        <button type="button" class="btn-p" id="ckCopy">复制打卡文本</button>
+      </div>
+    </div>
+    <div class="copy-fallback" id="ckFb">
+      <input type="text" id="ckInp" readonly />
+      <span class="muted">按 ⌘C 复制</span>
+    </div>
+  </div>
+</div>
+<script>
+const ids = ["fW","fBP","fDrink","fMove","fFood"];
+function buildLine() {
+  const w = document.getElementById("fW").value.trim() || "未称";
+  const bp = document.getElementById("fBP").value.trim() || "待测";
+  const dr = document.getElementById("fDrink").value.trim() || "未填";
+  const mv = document.getElementById("fMove").value.trim() || "未填";
+  const fd = document.getElementById("fFood").value.trim() || "按白名单";
+  const s = `打卡：体重 ${w}kg | 血压心率 ${bp} | 饮水饮品 ${dr} | 运动 ${mv} | 饮食 ${fd}`;
+  document.getElementById("ckPrev").textContent = s;
+  return s;
+}
+ids.forEach(i => document.getElementById(i).addEventListener("input", buildLine));
+document.getElementById("ckCopy").addEventListener("click", async () => {
+  const s = buildLine();
+  let ok = false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(s); ok = true; } } catch {}
+  if (!ok) {
+    try { const a = document.createElement("textarea"); a.value = s; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); ok = document.execCommand("copy"); document.body.removeChild(a); } catch {}
+  }
+  const t = document.getElementById("ckToast"), fb = document.getElementById("ckFb"), inp = document.getElementById("ckInp");
+  if (ok) { fb.classList.remove("show"); t.textContent = "已复制"; }
+  else { inp.value = s; fb.classList.add("show"); inp.focus(); inp.select(); t.textContent = "按 ⌘C 复制"; }
+  setTimeout(() => { if (t.textContent) t.textContent = ""; }, 2000);
+});
+buildLine();
+</script>
+</body>
+</html>

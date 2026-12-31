@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doc 3 · 深圳外卖白名单 · 便利店 · 16+8 饮食图谱</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+    color: var(--foreground, #171614); font-size: 13px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc {
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
+    border-radius: var(--radius, 12px); padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 11px; width: 100%;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--accent-surface, rgba(22,163,74,0.12)); color: var(--success, #16a34a);
+  }
+  .muted { font-size: 11.5px; color: var(--muted-foreground, #6b6862); }
+  .tl-box {
+    background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .tl-svg { width: 100%; height: 78px; display: block; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  .mcard {
+    background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 9px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .mcard h4 { margin: 0; font-size: 12.5px; }
+  .do { color: var(--success, #16a34a); font-weight: 600; }
+  .no { color: var(--destructive, #dc2626); font-size: 11.5px; }
+  .bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .bcard {
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.11));
+    border-radius: 9px; padding: 9px 11px; font-size: 12px;
+  }
+  .bcard.blue { border-left: 3px solid var(--accent, #2563eb); }
+  .bcard.amber { border-left: 3px solid var(--warning, #d97706); }
+  .bcard.green { border-left: 3px solid var(--success, #16a34a); }
+  .bcard h4 { margin: 0 0 4px 0; font-size: 12.5px; }
+  .bcard ul { margin: 0; padding-left: 15px; }
+  .bcard li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="head">
+    <div class="title"><span class="badge">DOC 3 / 5</span><span>深圳外卖白名单 · 便利店 · 16+8 饮食图谱</span></div>
+    <span class="muted">1850–2000 kcal · 蛋白 115–130 g · 钠 &lt;2000 mg · 水 2.5–3 L · 零称重</span>
+  </div>
+
+  <!-- 24h Window SVG -->
+  <div class="tl-box">
+    <svg class="tl-svg" viewBox="0 0 680 78" fill="none" role="img" aria-label="16+8 进食窗与12点断咖啡时间轴">
+      <rect x="20" y="28" width="640" height="18" rx="9" fill="var(--border, rgba(24,23,21,0.14))"/>
+      <!-- 16+8 eating window 12:00 to 20:00 -->
+      <rect x="340" y="28" width="213" height="18" rx="9" fill="var(--success, #16a34a)" opacity="0.82"/>
+      <!-- Optional stomach-friendly 09:30-12:00 -->
+      <rect x="273" y="28" width="67" height="18" rx="6" fill="var(--accent, #2563eb)" opacity="0.45"/>
+      <!-- 12:00 Caffeine Cutoff Marker -->
+      <line x1="340" y1="14" x2="340" y2="54" stroke="var(--destructive, #dc2626)" stroke-width="2.2"/>
+      <text x="150" y="20" text-anchor="middle" font-size="11" fill="var(--muted-foreground, #6b6862)">00:00–12:00 温水/淡茶（空腹不喝黑咖）</text>
+      <text x="340" y="10" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--destructive, #dc2626)">12:00 咖啡因硬截止</text>
+      <text x="446" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">12:00–20:00 进食窗</text>
+      <text x="606" y="20" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground, #6b6862)">20:00 后闭嘴防反酸</text>
+      <text x="20" y="68" font-size="10.5" fill="var(--muted-foreground, #6b6862)">00:00</text>
+      <text x="242" y="68" text-anchor="middle" font-size="10" fill="var(--accent, #2563eb)">09:30(胃敏感加蛋)</text>
+      <text x="340" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #171614)">12:00 午</text>
+      <text x="440" y="68" text-anchor="middle" font-size="10.5" fill="var(--warning, #d97706)">15:30 抗奶茶</text>
+      <text x="553" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #171614)">20:00 停食</text>
+      <text x="660" y="68" text-anchor="end" font-size="10.5" fill="var(--muted-foreground, #6b6862)">24:00</text>
+    </svg>
+  </div>
+
+  <!-- Shenzhen Takeout Whitelist -->
+  <div class="menu-grid">
+    <div class="mcard">
+      <h4>1. 粤式烧腊 / 白切鸡（深圳高频）</h4>
+      <span class="do">✓ 白切鸡/手撕鸡去皮 + 白灼菜心 + 一拳饭</span>
+      <span class="no">✕ 老火靓汤（高嘌呤）、烧鸭叉烧肥肉、淋肉汁</span>
+    </div>
+    <div class="mcard">
+      <h4>2. 老乡鸡 / 大米先生 / 真功夫</h4>
+      <span class="do">✓ 蒸蛋 + 清蒸鱼/去皮鸡腿 + 清炒青菜 + 杂粮饭</span>
+      <span class="no">✕ 肥西老母鸡浓汤、红烧肉、干煸高油菜</span>
+    </div>
+    <div class="mcard">
+      <h4>3. Wagas / gaga / 赛百味</h4>
+      <span class="do">✓ 烤鸡胸/牛肉碗（油醋汁分装）；全麦火鸡+黄芥末</span>
+      <span class="no">✕ 千岛/凯撒/蛋黄酱、培根火腿、鲜榨果汁</span>
+    </div>
+    <div class="mcard">
+      <h4>4. 麦当劳 / 肯德基（零翻车急救）</h4>
+      <span class="do">✓ 板烧鸡腿堡去酱 + 玉米杯 + 矿泉水/零度</span>
+      <span class="no">✕ 薯条、炸鸡翅、麦辣鸡腿堡、含糖可乐</span>
+    </div>
+    <div class="mcard">
+      <h4>5. 潮汕牛肉粿条 / 麻辣烫</h4>
+      <span class="do">✓ 双份瘦牛肉 + 生菜 + 半粉；番茄锅鸡胸/豆腐/青菜</span>
+      <span class="no">✕ 喝汤底、牛杂内脏、炸腐竹、麻酱红油</span>
+    </div>
+    <div class="mcard">
+      <h4>外卖统一备注（复制保存）</h4>
+      <span class="do">「少油少盐，酱汁和卤汁分装，不淋明油」</span>
+      <span class="muted">点餐拿不准直接发截图给我，10 秒帮你圈最优项。</span>
+    </div>
+  </div>
+
+  <!-- Bottom 3 Cards -->
+  <div class="bottom">
+    <div class="bcard blue">
+      <h4>7-11 / 全家 3 分钟晚餐模板</h4>
+      <ul>
+        <li><b>组合 A</b>：即食低钠鸡胸 + 2 颗卤蛋/白煮蛋 + 甜玉米 + 凉拌青菜</li>
+        <li><b>组合 B</b>：关东煮白萝卜/海带/魔芋/豆腐（<b>不喝汤</b>）+ 半份烤鸡饭</li>
+      </ul>
+    </div>
+    <div class="bcard amber">
+      <h4>下午防奶茶替代（守住尿酸 524）</h4>
+      <ul>
+        <li><b>零热量</b>：苏打气泡水+柠檬 / 无糖大麦茶 / 东方树叶</li>
+        <li><b>解奶馋</b>：250ml 低脂纯奶或无糖酸奶（乳制品有助排尿酸）</li>
+      </ul>
+    </div>
+    <div class="bcard green">
+      <h4>聚餐 / 伴侣同食 4 步止损盾</h4>
+      <ul>
+        <li>餐前喝 300ml 水 + 1 颗蛋垫底；先菜肉后半拳主食</li>
+        <li>不喝啤酒与果茶；饭后散步 20 分钟，次日绝不绝食</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doc 2 · 2026-11-15 体检全景红旗与风险图谱</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif);
+    color: var(--foreground, #171614); font-size: 13px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc {
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
+    border-radius: var(--radius, 12px); padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 11px; width: 100%;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--destructive-surface, rgba(220,38,38,0.12)); color: var(--destructive, #dc2626);
+  }
+  .muted { font-size: 11.5px; color: var(--muted-foreground, #6b6862); }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .brow {
+    background: var(--secondary, rgba(24,23,21,0.04)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 9px; padding: 8px 11px;
+    display: grid; grid-template-columns: 148px 1fr 126px; align-items: center; gap: 10px;
+  }
+  .bk { font-weight: 700; font-size: 12px; }
+  .bsub { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted-foreground, #6b6862); }
+  .track { position: relative; height: 10px; border-radius: 999px; background: var(--border, rgba(24,23,21,0.14)); }
+  .zone-ok { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: rgba(22,163,74,0.28); }
+  .dot {
+    position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 999px;
+    transform: translate(-50%, -50%); border: 2px solid var(--card, #ffffff);
+  }
+  .dot.red { background: var(--destructive, #dc2626); }
+  .dot.amber { background: var(--warning, #d97706); }
+  .dot.green { background: var(--success, #16a34a); }
+  .bv { text-align: right; font-weight: 700; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .c-red { color: var(--destructive, #dc2626); }
+  .c-amber { color: var(--warning, #d97706); }
+  .c-green { color: var(--success, #16a34a); }
+  .c-blue { color: var(--accent, #2563eb); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+  .box {
+    background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 10px; padding: 10px 12px; font-size: 12px;
+  }
+  .box h4 { margin: 0 0 6px 0; font-size: 12.5px; }
+  .box ul { margin: 0; padding-left: 16px; }
+  .box li { margin: 2.5px 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .pill {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
+  }
+  .pill.ok { color: var(--success, #16a34a); }
+  .pill.gap { color: var(--warning, #d97706); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="head">
+    <div class="title"><span class="badge">DOC 2 / 5</span><span>2026-11-15 体检全景红旗与风险图谱</span></div>
+    <span class="muted">男 27 岁 · 165.6 cm · 体重 86.9 → 79.0 kg（已显著改善）</span>
+  </div>
+
+  <!-- Biomarker Position Bars -->
+  <div class="bars">
+    <div class="brow">
+      <div class="bk">血压 BP<span class="bsub">参考 &lt;140/90 mmHg</span></div>
+      <div class="track"><div class="zone-ok" style="left:15%;width:45%"></div><div class="dot red" style="left:90%"></div></div>
+      <div class="bv c-red">160 / 97 ↑</div>
+    </div>
+    <div class="brow">
+      <div class="bk">心率 HR<span class="bsub">参考 60–100 次/分</span></div>
+      <div class="track"><div class="zone-ok" style="left:22%;width:52%"></div><div class="dot red" style="left:82%"></div></div>
+      <div class="bv c-red">102 (机测 92)</div>
+    </div>
+    <div class="brow">
+      <div class="bk">血尿酸 UA<span class="bsub">参考 208–428 umol/L</span></div>
+      <div class="track"><div class="zone-ok" style="left:18%;width:48%"></div><div class="dot red" style="left:88%"></div></div>
+      <div class="bv c-red">524 umol/L ↑</div>
+    </div>
+    <div class="brow">
+      <div class="bk">BMI 指数<span class="bsub">参考 18.5–23.9</span></div>
+      <div class="track">
+        <div class="zone-ok" style="left:18%;width:30%"></div>
+        <div class="dot red" style="left:88%" title="11/15: 31.69"></div>
+        <div class="dot green" style="left:72%" title="12/31: 28.81"></div>
+      </div>
+      <div class="bv"><span class="c-red">31.69</span> → <span class="c-green">28.81</span></div>
+    </div>
+    <div class="brow">
+      <div class="bk">肝功 ALT / AST<span class="bsub">参考 &lt;50 U/L（达上限 90%）</span></div>
+      <div class="track"><div class="zone-ok" style="left:8%;width:72%"></div><div class="dot amber" style="left:76%"></div></div>
+      <div class="bv c-amber">ALT 45 · AST 37</div>
+    </div>
+    <div class="brow">
+      <div class="bk">尿比重 / 尿 pH<span class="bsub">比重 1.003–1.030 · pH 偏酸</span></div>
+      <div class="track"><div class="zone-ok" style="left:25%;width:55%"></div><div class="dot amber" style="left:14%"></div></div>
+      <div class="bv c-amber">1.000 ↓ · pH 5.5</div>
+    </div>
+  </div>
+
+  <!-- Bottom 2 Columns -->
+  <div class="cols">
+    <div class="box">
+      <h4 class="c-green">已验证全部绿灯项 + 局部小问题</h4>
+      <div class="pills">
+        <span class="pill ok">血常规 24 项全正常 (Hb 153)</span>
+        <span class="pill ok">胸部 X 线心肺膈正常</span>
+        <span class="pill ok">肌酐 72.6 / 尿素 4.63 正常</span>
+        <span class="pill ok">尿糖/蛋白/潜血/酮体全阴</span>
+        <span class="pill ok">视力 1.0 / 耳鼻喉 / 甲状腺触诊正常</span>
+        <span class="pill gap">口腔：牙结石（可约洗牙）</span>
+      </div>
+    </div>
+    <div class="box">
+      <h4 class="c-amber">基础套餐 6 大漏检盲区 + 睡眠呼吸线索</h4>
+      <ul>
+        <li><b>未查项目</b>：空腹血糖、HbA1c、血脂四项、甲功、12 导联心电图、腹部彩超（肝脾触诊不清+ALT 45 须排查脂肪肝）。</li>
+        <li><b>打鼾/憋气 + 午后犯困（Q4:BC）</b>：常与年轻血压高、心率快共振；继续稳速减脂（0.4–0.6 kg/周）+ 侧卧睡是头号非药物解法。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

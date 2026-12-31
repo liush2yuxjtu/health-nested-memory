@@ -1,0 +1,12 @@
+# Privacy & Sensitive Medical Boundary (Q20:E)
+medical/raw/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*private*
+*secret*
+*.env
+.personal-profile.json
+sources/hitl-ledger.json
+.DS_Store

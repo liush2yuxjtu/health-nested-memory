@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.1.0-public-sanitized",
+  "architecture": "hierarchical-and-multitimescale-nested-memory",
+  "updatedAt": "2026-12-31T11:14:00+08:00",
+  "privacyGuardrail": "Q20:E enforced — zero PII, zero raw PDFs",
+  "root": "MEMORY.md",
+  "layers": {
+    "L0_root": "MEMORY.md",
+    "L1_profile": "profile/core-profile.md",
+    "L2_medical": [
+      "medical/checkups/2026-11-15-baseline.json",
+      "medical/followup-plan.md"
+    ],
+    "L3_fat_loss": {
+      "index": "fat-loss/INDEX.md",
+      "slow": "fat-loss/layers/slow-core-rules.md",
+      "medium": "fat-loss/layers/medium-phase-plan.md",
+      "fast": "fat-loss/layers/fast-daily-log.md",
+      "playbooks": [
+        "fat-loss/playbooks/shenzhen-takeout-and-store.md",
+        "fat-loss/playbooks/lunch-gym-and-yoga-mat.md"
+      ],
+      "mobileSummary": "fat-loss/mobile-summary-mi-note.md"
+    },
+    "visuals": [
+      "visuals/visual-02-checkup-20261115.html",
+      "visuals/visual-03-shenzhen-diet-playbook.html",
+      "visuals/visual-04-workout-playbook.html",
+      "visuals/visual-05-nested-memory-os.html"
+    ]
+  }
+}

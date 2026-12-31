@@ -1,0 +1,136 @@
+{
+  "examDate": "2026-11-15",
+  "patient": {
+    "sex": "male",
+    "age": 27
+  },
+  "vitalsAndAnthropometrics": {
+    "height_cm": 165.6,
+    "weight_kg": 86.9,
+    "bmi": {
+      "value": 31.69,
+      "status": "abnormal_high",
+      "label": "中度肥胖"
+    },
+    "systolic_bp_mmHg": {
+      "value": 160,
+      "refMax": 139,
+      "status": "abnormal_high",
+      "label": "高血压"
+    },
+    "diastolic_bp_mmHg": {
+      "value": 97,
+      "refMax": 89,
+      "status": "abnormal_high",
+      "label": "高血压"
+    },
+    "pulse_machine_bpm": 92,
+    "heart_rate_auscultation_bpm": {
+      "value": 102,
+      "refRange": [
+        60,
+        100
+      ],
+      "status": "abnormal_high",
+      "label": "心动过速"
+    }
+  },
+  "labs": {
+    "renal": {
+      "urea_mmol_L": {
+        "value": 4.63,
+        "refRange": [
+          2.8,
+          7.6
+        ],
+        "status": "normal"
+      },
+      "creatinine_umol_L": {
+        "value": 72.6,
+        "refRange": [
+          64,
+          104
+        ],
+        "status": "normal"
+      },
+      "uric_acid_umol_L": {
+        "value": 524,
+        "refRange": [
+          208.3,
+          428.4
+        ],
+        "status": "abnormal_high",
+        "flag": "↑"
+      }
+    },
+    "liver": {
+      "tbil_umol_L": {
+        "value": 6.3,
+        "refMax": 26,
+        "status": "normal"
+      },
+      "dbil_umol_L": {
+        "value": 1.0,
+        "refMax": 3.4,
+        "status": "normal"
+      },
+      "ibil_umol_L": {
+        "value": 5.3,
+        "refMax": 22.6,
+        "status": "normal"
+      },
+      "alt_U_L": {
+        "value": 45,
+        "refMax": 50,
+        "status": "borderline_high",
+        "note": "90% of upper limit"
+      },
+      "ast_U_L": {
+        "value": 37,
+        "refMax": 50,
+        "status": "normal"
+      }
+    },
+    "cbc": {
+      "status": "all_normal",
+      "hemoglobin_g_L": 153.0,
+      "rbc_1e12_L": 5.25,
+      "wbc_1e9_L": 5.92,
+      "platelets_1e9_L": 288.0,
+      "hct_pct": 46.1
+    },
+    "urinalysis": {
+      "ph": {
+        "value": 5.5,
+        "refRange": [
+          4.5,
+          8.0
+        ],
+        "status": "normal_acidic"
+      },
+      "specific_gravity": {
+        "value": 1.0,
+        "refRange": [
+          1.003,
+          1.03
+        ],
+        "status": "abnormal_low",
+        "flag": "↓"
+      },
+      "glucose": "negative",
+      "protein": "negative",
+      "occult_blood": "negative",
+      "ketone": "negative",
+      "leukocyte": "negative"
+    }
+  },
+  "notTestedCriticalGaps": [
+    "fasting_glucose_and_hba1c",
+    "lipid_panel",
+    "thyroid_function_tsh_ft3_ft4",
+    "ecg_12lead_and_24h_abpm",
+    "abdominal_ultrasound_liver_kidney",
+    "urine_uacr"
+  ],
+  "privacyNote": "Institution, identifiers, and raw PDFs excluded per Q20:E."
+}
