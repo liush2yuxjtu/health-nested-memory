@@ -13,17 +13,24 @@
     -webkit-font-smoothing: antialiased;
   }
   .doc {
-    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
-    border-radius: var(--radius, 12px); padding: 15px 16px;
     display: flex; flex-direction: column; gap: 11px; width: 100%;
   }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .badge {
     font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
     background: var(--accent-surface, rgba(22,163,74,0.12)); color: var(--success, #16a34a);
   }
+  .ok-pill {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-surface, rgba(37,99,235,0.10)); color: var(--accent, #2563eb);
+  }
   .muted { font-size: 11.5px; color: var(--muted-foreground, #6b6862); }
+  .keep-banner {
+    font-size: 12px; padding: 8px 11px; border-radius: 9px;
+    background: var(--accent-surface, rgba(22,163,74,0.08));
+    border: 1px solid var(--border, rgba(22,163,74,0.22));
+  }
   .tl-box {
     background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
     border-radius: 10px; padding: 10px 12px;
@@ -53,8 +60,16 @@
 <body>
 <div class="doc">
   <div class="head">
-    <div class="title"><span class="badge">DOC 3 / 5</span><span>深圳外卖白名单 · 便利店 · 16+8 饮食图谱</span></div>
+    <div class="title">
+      <span class="badge">DOC 3 / 5</span>
+      <span>深圳外卖白名单 · 便利店 · 16+8 饮食图谱</span>
+      <span class="ok-pill">现状已很健康 · 仅按需微调</span>
+    </div>
     <span class="muted">1850–2000 kcal · 蛋白 115–130 g · 钠 &lt;2000 mg · 水 2.5–3 L · 零称重</span>
+  </div>
+
+  <div class="keep-banner">
+    <b>肯定你的现状</b>：你 6.5 周已稳掉 7.9 kg，今天自点的 <b>沙县健身餐（鸡腿+豆干+卤蛋 ¥12.1）</b> 蛋白结构非常在线！本图谱不是让你推倒重来，只需守住<b>去鸡皮、不淋卤汁/少喝汤、下午零含糖饮、12 点后不喝黑咖啡</b>这 4 条微调护栏。
   </div>
 
   <!-- 24h Window SVG -->
@@ -82,6 +97,11 @@
 
   <!-- Shenzhen Takeout Whitelist -->
   <div class="menu-grid">
+    <div class="mcard" style="border-left: 3px solid var(--success, #16a34a);">
+      <h4>★ 实测复用：沙县健身餐（¥12.1）</h4>
+      <span class="do">✓ 鸡腿去皮 + 豆干 + 卤蛋 + 多喝 300ml 温水</span>
+      <span class="no">✕ 卤汁泡饭（防钠冲高血压）、单点高油拌面炒粉</span>
+    </div>
     <div class="mcard">
       <h4>1. 粤式烧腊 / 白切鸡（深圳高频）</h4>
       <span class="do">✓ 白切鸡/手撕鸡去皮 + 白灼菜心 + 一拳饭</span>
@@ -103,14 +123,9 @@
       <span class="no">✕ 薯条、炸鸡翅、麦辣鸡腿堡、含糖可乐</span>
     </div>
     <div class="mcard">
-      <h4>5. 潮汕牛肉粿条 / 麻辣烫</h4>
-      <span class="do">✓ 双份瘦牛肉 + 生菜 + 半粉；番茄锅鸡胸/豆腐/青菜</span>
+      <h4>5. 潮汕牛肉粿条 / 麻辣烫 + 统一备注</h4>
+      <span class="do">✓ 双份瘦牛肉/番茄锅鸡胸豆腐；备注「少油少盐酱分装」</span>
       <span class="no">✕ 喝汤底、牛杂内脏、炸腐竹、麻酱红油</span>
-    </div>
-    <div class="mcard">
-      <h4>外卖统一备注（复制保存）</h4>
-      <span class="do">「少油少盐，酱汁和卤汁分装，不淋明油」</span>
-      <span class="muted">点餐拿不准直接发截图给我，10 秒帮你圈最优项。</span>
     </div>
   </div>
 

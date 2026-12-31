@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Doc 4 · 午休无汗健身房 + 晚间瑜伽垫周课表图谱</title>
+<title>Doc 4 (v2) · 午休无汗健身房（含练肩）+ 晚间瑜伽垫周课表</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -13,47 +13,71 @@
     -webkit-font-smoothing: antialiased;
   }
   .doc {
-    background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.12));
-    border-radius: var(--radius, 12px); padding: 15px 16px;
     display: flex; flex-direction: column; gap: 11px; width: 100%;
   }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .badge {
     font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
     background: var(--warning-surface, rgba(217,119,6,0.13)); color: var(--warning, #d97706);
   }
+  .new-pill {
+    font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-surface, rgba(37,99,235,0.12)); color: var(--accent, #2563eb);
+  }
   .muted { font-size: 11.5px; color: var(--muted-foreground, #6b6862); }
+
+  /* 3-Head Shoulder Map */
+  .sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; }
+  .sh {
+    background: var(--secondary, rgba(24,23,21,0.04)); border: 1px solid var(--border, rgba(24,23,21,0.09));
+    border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .sh.green { border-left: 3px solid var(--success, #16a34a); }
+  .sh.blue { border-left: 3px solid var(--accent, #2563eb); }
+  .sh.amber { border-left: 3px solid var(--warning, #d97706); }
+  .sh-k { font-size: 11px; font-weight: 700; }
+  .sh-v { font-size: 12.5px; font-weight: 700; }
+  .sh-s { font-size: 11px; color: var(--muted-foreground, #6b6862); }
+
+  /* 90-min Lunch Timeline SVG */
   .lunch-box {
     background: var(--secondary, rgba(24,23,21,0.035)); border: 1px solid var(--border, rgba(24,23,21,0.09));
-    border-radius: 10px; padding: 10px 12px;
+    border-radius: 10px; padding: 9px 12px;
   }
-  .lunch-svg { width: 100%; height: 68px; display: block; }
+  .lunch-svg { width: 100%; height: 64px; display: block; }
+
+  /* 7-Day Grid */
   .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .day {
     background: var(--secondary, rgba(24,23,21,0.04)); border: 1px solid var(--border, rgba(24,23,21,0.09));
-    border-radius: 9px; padding: 7px 6px; text-align: center; display: flex; flex-direction: column; gap: 3px;
+    border-radius: 9px; padding: 7px 5px; text-align: center; display: flex; flex-direction: column; gap: 2px;
   }
   .day.gym { border-top: 3px solid var(--accent, #2563eb); }
   .day.mat { border-top: 3px solid var(--success, #16a34a); }
+  .day.opt { border-top: 3px solid var(--warning, #d97706); }
   .day.rest { border-top: 3px solid var(--border, rgba(24,23,21,0.2)); }
   .dn { font-size: 11px; font-weight: 700; color: var(--muted-foreground, #6b6862); }
-  .dt { font-size: 11.5px; font-weight: 700; }
+  .dt { font-size: 11px; font-weight: 700; }
   .ds { font-size: 10px; color: var(--muted-foreground, #6b6862); }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 9px; }
+
+  /* Routine Cards */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
   .card {
     background: var(--card, #ffffff); border: 1px solid var(--border, rgba(24,23,21,0.11));
-    border-radius: 10px; padding: 10px 12px; font-size: 12px;
+    border-radius: 10px; padding: 9px 11px; font-size: 11.8px;
   }
   .card.blue { border-left: 3px solid var(--accent, #2563eb); }
+  .card.amber { border-left: 3px solid var(--warning, #d97706); }
   .card.green { border-left: 3px solid var(--success, #16a34a); }
-  .card h4 { margin: 0 0 6px 0; font-size: 12.5px; }
+  .card h4 { margin: 0 0 5px 0; font-size: 12.2px; }
   .ex-row {
-    display: flex; justify-content: space-between; gap: 8px; padding: 4px 0;
+    display: flex; justify-content: space-between; gap: 6px; padding: 3.5px 0;
     border-top: 1px dashed var(--border, rgba(24,23,21,0.10));
   }
   .ex-row:first-of-type { border-top: none; }
   .ex-n { font-weight: 600; }
+  .ex-n.hl { color: var(--accent, #2563eb); }
   .ex-v { color: var(--muted-foreground, #6b6862); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .guard {
     font-size: 11.5px; padding: 8px 11px; border-radius: 9px;
@@ -62,67 +86,114 @@
   }
   .c-red { color: var(--destructive, #dc2626); font-weight: 700; }
   .c-blue { color: var(--accent, #2563eb); }
+  .c-amber { color: var(--warning, #d97706); }
   .c-green { color: var(--success, #16a34a); }
 </style>
 </head>
 <body>
 <div class="doc">
   <div class="head">
-    <div class="title"><span class="badge">DOC 4 / 5</span><span>午休无汗健身房 + 晚间瑜伽垫周课表图谱</span></div>
-    <span class="muted">短时高频 · 零酸痛起步 · 无淋浴友好 · 日均保持 &gt;9000 步</span>
+    <div class="title">
+      <span class="badge">DOC 4 · v3</span>
+      <span>双点位灵活健身（路线 ABCD · 含练肩）+ 晚间瑜伽垫周课表</span>
+      <span class="new-pill">已锁 ABCD 路线 + 4 件干洗装备</span>
+    </div>
+    <span class="muted">先 Keep 免费课 + 单次探店 · 午休低汗/晚间回家洗自由切换</span>
+  </div>
+
+  <div class="sh-grid">
+    <div class="sh blue">
+      <span class="sh-k c-blue">已锁路线 ABCD · 灵活切换</span>
+      <span class="sh-v">先免费课+单次探店 · 双店按需切</span>
+      <span class="sh-s">工作日午休去公司旁 1.5 分钟 24h 馆低汗干洗；下班/周末去家旁 10 分钟 24h 馆练完回家洗澡（不选远距离大馆）。</span>
+    </div>
+    <div class="sh green">
+      <span class="sh-k c-green">已选 4 件装备（防汗酸 + 居家宽肩）</span>
+      <span class="sh-v">速干防水袋 · 止汗湿巾毛巾 · 水壶 · 弹力带/小哑铃</span>
+      <span class="sh-s">止汗露务必练前干爽皮肤涂抹；不买氮泵、燃脂丸、护腰带与 Keep VIP。</span>
+    </div>
+  </div>
+
+  <!-- 3-Head Shoulder Priority (BP-safe) -->
+  <div class="sh-grid">
+    <div class="sh green">
+      <span class="sh-k c-green">★ 优先级 1 · 肩中束（最显肩宽）</span>
+      <span class="sh-v">器械 / 轻哑铃侧平举</span>
+      <span class="sh-s">15–18 次慢控、不耸肩；几乎不飙血压、不出大汗，穿衣立刻显宽。</span>
+    </div>
+    <div class="sh blue">
+      <span class="sh-k c-blue">★ 优先级 2 · 肩后束（救久坐圆肩）</span>
+      <span class="sh-v">绳索面拉 + 反向蝴蝶机 + 俯卧 Y-T-W</span>
+      <span class="sh-s">拉正低头圆肩、打开胸廓，侧面更立体且缓解肩颈僵硬。</span>
+    </div>
+    <div class="sh amber">
+      <span class="sh-k c-amber">⚠ 门禁项 · 肩前束 / 过头推举</span>
+      <span class="sh-v">固定轨迹坐姿推肩（社康 &lt;140/90 解锁）</span>
+      <span class="sh-s">若今天测压 ≥140/90 先换坐姿推胸；<b>严禁大重量站姿推举与倒立/派克撑</b>。</span>
+    </div>
   </div>
 
   <!-- 90-min Lunch Timeline SVG -->
   <div class="lunch-box">
-    <svg class="lunch-svg" viewBox="0 0 680 68" fill="none" role="img" aria-label="90 分钟午休无汗训练时间轴">
-      <rect x="12" y="24" width="76" height="22" rx="7" fill="var(--secondary, rgba(24,23,21,0.10))" stroke="var(--border, rgba(24,23,21,0.18))"/>
-      <rect x="96" y="24" width="236" height="22" rx="7" fill="var(--accent, #2563eb)"/>
-      <rect x="340" y="24" width="84" height="22" rx="7" fill="var(--secondary, rgba(24,23,21,0.10))" stroke="var(--border, rgba(24,23,21,0.18))"/>
-      <rect x="432" y="24" width="236" height="22" rx="7" fill="var(--success, #16a34a)"/>
-      <text x="50" y="39" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground, #171614)">10m 步行</text>
-      <text x="214" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">30m 无汗保肌 4 器械（休 90 秒）</text>
-      <text x="382" y="39" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground, #171614)">10m 擦脸回</text>
-      <text x="550" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">30–40m 白名单午餐（防午后犯困）</text>
-      <text x="12" y="16" font-size="10.5" fill="var(--muted-foreground, #6b6862)">12:00</text>
-      <text x="96" y="16" font-size="10.5" fill="var(--accent, #2563eb)" font-weight="700">12:10</text>
-      <text x="340" y="16" font-size="10.5" fill="var(--muted-foreground, #6b6862)">12:40</text>
-      <text x="432" y="16" font-size="10.5" fill="var(--success, #16a34a)" font-weight="700">12:50</text>
-      <text x="668" y="16" text-anchor="end" font-size="10.5" fill="var(--muted-foreground, #6b6862)">13:30 回工位</text>
-      <text x="340" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground, #6b6862)">空调房慢速可控动作 + 吸汗纸巾/速干衣，完全无需淋浴</text>
+    <svg class="lunch-svg" viewBox="0 0 680 64" fill="none" role="img" aria-label="90 分钟午休无汗含肩训练时间轴">
+      <rect x="12" y="22" width="76" height="22" rx="7" fill="var(--secondary, rgba(24,23,21,0.10))" stroke="var(--border, rgba(24,23,21,0.18))"/>
+      <rect x="96" y="22" width="256" height="22" rx="7" fill="var(--accent, #2563eb)"/>
+      <rect x="360" y="22" width="76" height="22" rx="7" fill="var(--secondary, rgba(24,23,21,0.10))" stroke="var(--border, rgba(24,23,21,0.18))"/>
+      <rect x="444" y="22" width="224" height="22" rx="7" fill="var(--success, #16a34a)"/>
+      <text x="50" y="37" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground, #171614)">10m 步行</text>
+      <text x="224" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">35m 无汗保肌 + 宽肩（A/B 交替）</text>
+      <text x="398" y="37" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground, #171614)">10m 擦脸回</text>
+      <text x="556" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">30m 白名单午餐（防午后犯困）</text>
+      <text x="12" y="15" font-size="10.5" fill="var(--muted-foreground, #6b6862)">12:00</text>
+      <text x="96" y="15" font-size="10.5" fill="var(--accent, #2563eb)" font-weight="700">12:10</text>
+      <text x="360" y="15" font-size="10.5" fill="var(--muted-foreground, #6b6862)">12:45</text>
+      <text x="444" y="15" font-size="10.5" fill="var(--success, #16a34a)" font-weight="700">12:55</text>
+      <text x="668" y="15" text-anchor="end" font-size="10.5" fill="var(--muted-foreground, #6b6862)">13:30 回工位</text>
+      <text x="340" y="58" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground, #6b6862)">仅比原课表多 5 分钟 · 零大汗 · 无需淋浴</text>
     </svg>
   </div>
 
-  <!-- 7-Day Schedule Grid -->
+  <!-- 7-Day Grid -->
   <div class="week">
-    <div class="day gym"><span class="dn">周一</span><span class="dt c-blue">午休器械</span><span class="ds">30m 无汗</span></div>
-    <div class="day mat"><span class="dn">周二</span><span class="dt c-green">晚瑜伽垫</span><span class="ds">15–20m</span></div>
-    <div class="day rest"><span class="dn">周三</span><span class="dt">轻松恢复</span><span class="ds">饭后散步</span></div>
-    <div class="day gym"><span class="dn">周四</span><span class="dt c-blue">午休器械</span><span class="ds">30m 无汗</span></div>
-    <div class="day mat"><span class="dn">周五</span><span class="dt c-green">晚瑜伽垫</span><span class="ds">15–20m</span></div>
+    <div class="day gym"><span class="dn">周一</span><span class="dt c-blue">午休 A+肩</span><span class="ds">35m 无汗</span></div>
+    <div class="day mat"><span class="dn">周二</span><span class="dt c-green">瑜伽垫+YTW</span><span class="ds">15–20m</span></div>
+    <div class="day opt"><span class="dn">周三</span><span class="dt c-amber">休/可选纯肩</span><span class="ds">20m 可选</span></div>
+    <div class="day gym"><span class="dn">周四</span><span class="dt c-blue">午休 B+肩</span><span class="ds">35m 无汗</span></div>
+    <div class="day mat"><span class="dn">周五</span><span class="dt c-green">瑜伽垫+YTW</span><span class="ds">15–20m</span></div>
     <div class="day rest"><span class="dn">周六</span><span class="dt">自由活动</span><span class="ds">&gt;9000 步</span></div>
-    <div class="day mat"><span class="dn">周日</span><span class="dt c-green">垫+深复盘</span><span class="ds">15m+5m</span></div>
+    <div class="day mat"><span class="dn">周日</span><span class="dt c-green">垫+周复盘</span><span class="ds">15m+5m</span></div>
   </div>
 
-  <!-- Two Routine Cards -->
+  <!-- 3 Routine Cards -->
   <div class="cols">
     <div class="card blue">
-      <h4 class="c-blue">午休无汗 4 器械（周一 / 周四 · 30 min）</h4>
-      <div class="ex-row"><span class="ex-n">1. 坐姿腿举（大肌群保代谢）</span><span class="ex-v">3×12 · 休90s</span></div>
-      <div class="ex-row"><span class="ex-n">2. 高位下拉（护久坐肩背）</span><span class="ex-v">3×12 · 休90s</span></div>
-      <div class="ex-row"><span class="ex-n">3. 坐姿推胸（上肢保肌）</span><span class="ex-v">3×10–12 · 休90s</span></div>
-      <div class="ex-row"><span class="ex-n">4. 坐姿划船（对抗圆肩低头）</span><span class="ex-v">3×12 · 休90s</span></div>
+      <h4 class="c-blue">周一午休 A（35 min · 无汗）</h4>
+      <div class="ex-row"><span class="ex-n">1. 坐姿腿举</span><span class="ex-v">3×12 · 90s</span></div>
+      <div class="ex-row"><span class="ex-n">2. 坐姿推胸（带前束）</span><span class="ex-v">3×12 · 90s</span></div>
+      <div class="ex-row"><span class="ex-n hl">3. 器械/哑铃侧平举 ★</span><span class="ex-v">3×16 · 60s</span></div>
+      <div class="ex-row"><span class="ex-n">4. 高位下拉</span><span class="ex-v">3×12 · 90s</span></div>
+      <div class="ex-row"><span class="ex-n hl">5. 绳索面拉（后束）★</span><span class="ex-v">2×15 · 60s</span></div>
+    </div>
+    <div class="card amber">
+      <h4 class="c-amber">周四午休 B（35 min · 宽肩强化）</h4>
+      <div class="ex-row"><span class="ex-n">1. 坐姿腿举</span><span class="ex-v">3×12 · 90s</span></div>
+      <div class="ex-row"><span class="ex-n">2. 坐姿划船</span><span class="ex-v">3×12 · 90s</span></div>
+      <div class="ex-row"><span class="ex-n hl">3. 器械/绳索侧平举 ★</span><span class="ex-v">3×16 · 60s</span></div>
+      <div class="ex-row"><span class="ex-n hl">4. 反向蝴蝶机（后束）★</span><span class="ex-v">3×16 · 60s</span></div>
+      <div class="ex-row"><span class="ex-n hl">5. 轻中坐姿推肩（&lt;140/90解锁）</span><span class="ex-v">2×12–15</span></div>
     </div>
     <div class="card green">
-      <h4 class="c-green">晚间居家瑜伽垫（周二 / 五 / 日 · 练完即洗）</h4>
-      <div class="ex-row"><span class="ex-n">1. 猫牛式 + 胸椎翻书开肩</span><span class="ex-v">2 分钟</span></div>
-      <div class="ex-row"><span class="ex-n">2. 臀桥 + 靠墙静蹲（临床降压神技）</span><span class="ex-v">3×15 · 3×35s</span></div>
-      <div class="ex-row"><span class="ex-n">3. 俯卧撑（可跪姿）+ 死虫核心</span><span class="ex-v">3×10 · 3×16</span></div>
-      <div class="ex-row"><span class="ex-n">4. 胸肩颈拉伸 + 晚饭后散步</span><span class="ex-v">3m + 15m 走</span></div>
+      <h4 class="c-green">晚间瑜伽垫（周二/五/日 · 即洗）</h4>
+      <div class="ex-row"><span class="ex-n">1. 猫牛式 + 胸椎开肩</span><span class="ex-v">2 分钟</span></div>
+      <div class="ex-row"><span class="ex-n hl">2. 俯卧 Y-T-W 抬臂 ★</span><span class="ex-v">2×每字母8</span></div>
+      <div class="ex-row"><span class="ex-n">3. 臀桥 + 靠墙静蹲（降压）</span><span class="ex-v">3×15 · 35s</span></div>
+      <div class="ex-row"><span class="ex-n">4. 俯卧撑 + 死虫核心</span><span class="ex-v">3×10 · 16</span></div>
+      <div class="ex-row"><span class="ex-n">5. 拉伸 + 晚饭后散步</span><span class="ex-v">3m + 15m</span></div>
     </div>
   </div>
 
   <div class="guard">
-    <span class="c-red">血压与心率安全铁律</span>：用力推/拉或靠墙静蹲时<b>绝对不能憋气</b>（嘴呼气、鼻吸气）；每组留 3–4 次余力（RPE 6–7/10）；心率控在 105–130 bpm；久坐每 60–90 分钟起身接水走 2 分钟。
+    <span class="c-red">练肩降压红线（当前保守档）</span>：侧平举和推胸发力时必须<b>嘴呼气、绝不憋气</b>；严禁头低脚高的派克/倒立俯卧撑；过头坐姿推肩暂用<b>坐姿推胸</b>替代，待日后静坐血压 &lt;140/90 再解锁，单靠侧平举 + 面拉 + 反向蝴蝶机即可安全练出宽肩。
   </div>
 </div>
 </body>
